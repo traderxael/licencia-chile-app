@@ -34,7 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Quitar del artefacto lo que no debe publicarse
+        run: rm -rf .github tests server.js package.json
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - id: deployment
